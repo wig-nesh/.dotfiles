@@ -3,6 +3,8 @@
   flake.homeModules.noctalia =
     {
       config,
+      lib,
+      pkgs,
       ...
     }:
     let
@@ -26,13 +28,27 @@
       home.sessionVariables.TERMINAL = terminalChoice;
 
       # noctalia v5, ported from the v4 (quickshell) config kept in ./_v4.nix
+      # GTK colors come from noctalia (gtk3/gtk4 templates write noctalia.css next to gtk.css;
+      # its apply hook is a no-op once gtk.css already imports it)
+      gtk = {
+        enable = true;
+        theme = {
+          package = pkgs.adw-gtk3;
+          name = "adw-gtk3-dark";
+        };
+        gtk3.extraCss = ''@import url("noctalia.css");'';
+        gtk4.extraCss = ''@import url("noctalia.css");'';
+      };
+
       programs.noctalia = {
         enable = true;
 
         settings = {
           shell = {
+            corner_radius_scale = 0.0; # square panels, popups, cards
             avatar_path = "${home}/.face";
             telemetry_enabled = false;
+            screen_time_enabled = true;
             clipboard_enabled = true;
             animation = {
               enabled = true;
@@ -52,7 +68,28 @@
             };
           };
 
-          # theme (palette, dark mode, font, default wallpaper) comes from stylix
+          # palette generated from the current wallpaper (live: changes with the wallpaper),
+          # on true black. stylix still supplies font + default wallpaper.
+          theme = {
+            source = lib.mkForce "wallpaper";
+            mode = lib.mkForce "dark";
+            wallpaper_scheme = "m3-tonal-spot";
+            pure_black_dark = true;
+            templates = {
+              enable_builtin_templates = true;
+              builtin_ids = [
+                "kitty"
+                "gtk3"
+                "gtk4"
+              ];
+              enable_community_templates = true;
+              community_ids = [
+                "fzf"
+                "vscode"
+                "pywalfox" # firefox, via the pywalfox extension
+              ];
+            };
+          };
 
           wallpaper = {
             enabled = true;
@@ -78,8 +115,9 @@
 
           lockscreen = {
             enabled = true;
-            blur_intensity = 0.2;
+            blur_intensity = 0.63;
             tint_intensity = 0.0;
+            transition = [ "zoom" ];
           };
 
           notification = {
@@ -91,6 +129,7 @@
           osd = {
             position = "bottom_center";
             hide_delay_ms = 2000;
+            follow_focused_output = true; # popup only on the focused monitor, not all of them
           };
 
           location = {
@@ -118,6 +157,8 @@
           };
 
           bluetooth.connect_when_enabled = true; # v4 bluetoothAutoConnect
+          audio.enable_overdrive = true; # allow volume above 100%
+          brightness.enable_ddcutil = true; # external monitor brightness over DDC/CI
           nightlight.enabled = false;
           dock.enabled = false;
           desktop_widgets.enabled = false;
@@ -130,8 +171,8 @@
 
           bar.main = {
             position = "top";
-            background_opacity = 0.93;
-            radius = 12;
+            background_opacity = 1.0;
+            radius = 0; # square bar (was 12)
             margin_edge = 4;
             margin_ends = 8;
             thickness = 38;
@@ -142,6 +183,7 @@
             capsule = true;
             capsule_padding = 8;
             capsule_opacity = 0.9;
+            capsule_radius = 0.0; # square widget pills
             auto_hide = false;
             reserve_space = true;
 
@@ -150,8 +192,8 @@
               "group:sysmon"
               "media"
             ];
-            # workspace numbers; hovering unfolds the per-workspace app icons (accordion group)
-            center = [ "group:workspaces" ];
+            # workspace numbers; hovering shows each workspace's app icons inside its square
+            center = [ "workspaces" ];
             end = [
               "group:deadlines"
               "group:status"
@@ -160,17 +202,6 @@
 
             capsule_group = [
               {
-                id = "workspaces";
-                members = [
-                  "workspaces"
-                  "taskbar"
-                ];
-                accordion = true;
-                accordion_direction = "end";
-                padding = 6.0;
-                widget_spacing = 10;
-              }
-              {
                 id = "sysmon";
                 members = [
                   "cpu"
@@ -178,6 +209,7 @@
                   "ram"
                 ];
                 padding = 10.0;
+                radius = 0.0;
                 widget_spacing = 14;
               }
               {
@@ -187,16 +219,18 @@
                   "conf-deadline"
                 ];
                 padding = 10.0;
+                radius = 0.0;
                 widget_spacing = 16;
               }
               {
                 id = "status";
                 members = [
-                  "caffeine"
+                  "bluetooth"
                   "network"
                   "battery"
                 ];
                 padding = 10.0;
+                radius = 0.0;
                 widget_spacing = 12;
               }
             ];
@@ -232,21 +266,13 @@
               hide_when_no_media = true;
             };
 
+            # local plugin in ./plugins/workspaces: the built-in accordion can only unfold the
+            # taskbar beside the numbers, this puts each workspace's icons inside its square
             workspaces = {
-              scale = 1.3; # bigger workspace buttons
-              style = "regular";
-              label_source = "id";
-              focused_color = "primary";
-            };
-
-            # revealed on hover over the workspaces: app icons grouped per workspace
-            taskbar = {
-              group_by_workspace = true;
-              workspace_group_content = "icons";
-              show_workspace_label = false; # numbers already shown by the workspaces widget
-              hide_empty_workspaces = true;
-              show_active_indicator = false; # dot overlapped the icon
-              icon_scale = 1.1;
+              type = "wignesh/workspaces:pills";
+              pill_width = 30;
+              pill_height = 26;
+              icon_size = 18;
             };
 
             # v4 CustomButton textCommand -> local plugin in ./plugins/cmdtext
@@ -267,7 +293,10 @@
           };
 
           plugins = {
-            enabled = [ "wignesh/cmdtext" ];
+            enabled = [
+              "wignesh/cmdtext"
+              "wignesh/workspaces"
+            ];
             auto_update = "official";
             source = [
               {

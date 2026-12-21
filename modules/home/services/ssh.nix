@@ -94,14 +94,20 @@
             ServerAliveInterval = 60;
           };
 
-          "jhu-node" = {
-            HostName = "gl110";
-            User = "mkarim9";
-            IdentityFile = "${config.home.homeDirectory}/.ssh/id_jhufaizal";
-            ProxyJump = "jhu";
-            StrictHostKeyChecking = "no";
-            UserKnownHostsFile = "/dev/null";
+          "fydy" = {
+            Hostname = "81.85.5.80";
+            User = "tanishq";
+            IdentityFile = "${config.home.homeDirectory}/.ssh/id_fydy";
+            IdentitiesOnly = true;
           };
+
+          "fydy2" = {
+            Hostname = "81.85.0.212";
+            User = "tanishq";
+            IdentityFile = "${config.home.homeDirectory}/.ssh/id_fydy";
+            IdentitiesOnly = true;
+          };
+
         };
 
       };

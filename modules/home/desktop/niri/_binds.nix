@@ -44,6 +44,9 @@ in
 
     "Mod+Tab".action.spawn = noctalia "window-switcher";
 
+    # tmux-style (prefix ,): rename the focused workspace; empty name clears it
+    "Mod+Comma".action.spawn = noctalia "panel-toggle wignesh/workspaces:rename";
+
     "Mod+M".action = maximize-column;
 
     "Mod+H".action = focus-column-left;
@@ -157,17 +160,11 @@ in
       "toggle"
     ];
     "XF86AudioMicMute".allow-when-locked = true;
-    "XF86MonBrightnessUp".action = spawn [
-      "brightnessctl"
-      "set"
-      "5%+"
-    ];
+    # noctalia adjusts the focused monitor: laptop backlight, or the external one over DDC/CI
+    "XF86MonBrightnessUp".action.spawn = noctalia "brightness-up";
     "XF86MonBrightnessUp".allow-when-locked = true;
-    "XF86MonBrightnessDown".action = spawn [
-      "brightnessctl"
-      "set"
-      "5%-"
-    ];
+    "XF86MonBrightnessDown".action.spawn = noctalia "brightness-down";
+    "XF86MonBrightnessDown".allow-when-locked = true;
 
     "Ctrl+Alt+Delete".action = quit;
     "Mod+Shift+P".action = power-off-monitors;

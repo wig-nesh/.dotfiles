@@ -22,6 +22,7 @@
       self.nixosModules.nvidia
       self.nixosModules.sleep
       self.nixosModules.zram
+      self.nixosModules.ddc
 
       self.nixosModules.plymouth
       self.nixosModules.stylix
@@ -32,7 +33,7 @@
       # self.nixosModules.tailscale
       self.nixosModules.printing
 
-      # self.nixosModules.automatic-timezone
+      self.nixosModules.automatic-timezone
       self.nixosModules.locale
       self.nixosModules.battery
       # self.nixosModules.secure-boot
@@ -50,6 +51,7 @@
           "networkmanager"
           "wheel"
           "dialout"
+          "i2c" # ddcutil (external monitor brightness)
         ];
         useSopsPassword = false;
       };
@@ -61,7 +63,15 @@
       users.wignesh = self.homeModules.wignesh-wignesh;
       useUserPackages = true;
       useGlobalPkgs = true;
+      backupFileExtension = "hm-bak";
     };
+
+    services.udev.extraRules = ''
+      KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="010c", MODE="0660", GROUP="users"
+      KERNEL=="hidraw*", ATTRS{idVendor}=="0603", ATTRS{idProduct}=="1020", MODE="0660", GROUP="users"
+      SUBSYSTEM=="usb", ATTR{idVendor}=="258a", ATTR{idProduct}=="010c", MODE="0660", GROUP="users"
+      SUBSYSTEM=="usb", ATTR{idVendor}=="0603", ATTR{idProduct}=="1020", MODE="0660", GROUP="users"
+    '';
 
     networking.hostName = "wignesh";
     system.stateVersion = "26.05";

@@ -9,18 +9,20 @@
       imports = [
         # self.homeModules.atuin
         self.homeModules.direnv
+        self.homeModules.vscode
       ];
 
       home.packages = with pkgs; [
-        vscode
+        # vscode -> programs.vscode in ../programs/vscode.nix
 
         # caligula
         nvitop
         gh
 
         # gemini-cli
-        # codex
+        codex
         opencode
+        antigravity-cli
 
         # antigravity
         # inputs.antigravity-nix.packages.${pkgs.stdenv.system}.default

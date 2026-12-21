@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # CONFIGURE YOUR DEADLINE HERE (in Unix timestamp)
-# To get timestamp: date -d "2026-03-01 12:00:00 UTC" +%s
-DATE="2026-11-04 22:00:00 UTC"
+# To get timestamp: date -d "2027-03-02 07:59:00 UTC" +%s
+DATE="2027-03-02 07:59:00 UTC"
 PAPER_DEADLINE=$(date -d "${DATE}" +%s)
-CONF_NAME="V2D"
+CONF_NAME="IROS"
 
 NOW=$(date +%s)
 

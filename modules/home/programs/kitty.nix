@@ -12,7 +12,7 @@
 
       programs.kitty = {
         enable = true;
-        themeFile = "Catppuccin-Mocha";
+        # colors come from noctalia (was themeFile = "Catppuccin-Mocha")
         font.size = lib.mkForce 14;
         font.name = lib.mkForce "JetBrainsMono Nerd Font";
         shellIntegration.enableZshIntegration = true;
@@ -23,6 +23,8 @@
           clipboard_control = "write-clipboard read-clipboard write-primary read-primary";
           active_border_color = "None";
         };
+        # written by noctalia (theme template), reloaded live on wallpaper change
+        extraConfig = "include themes/noctalia.conf";
       };
     };
 }

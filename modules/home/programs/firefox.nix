@@ -20,6 +20,11 @@
         BROWSER = "firefox";
       };
 
+      # noctalia writes the pywalfox native-messaging host to ~/.mozilla/native-messaging-hosts;
+      # this firefox uses the XDG dir (configPath below), so expose it there too
+      xdg.configFile."mozilla/native-messaging-hosts/pywalfox.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.mozilla/native-messaging-hosts/pywalfox.json";
+
       programs.firefox = {
         enable = true;
         configPath = "${config.xdg.configHome}/mozilla/firefox";
@@ -98,6 +103,20 @@
             "signon.generation.enabled" = false;
           };
 
+          # squarer UI: shrink corner radii (tabs, urlbar, buttons, menus)
+          userChrome = ''
+            :root {
+              --tab-border-radius: 0px !important;
+              --toolbarbutton-border-radius: 2px !important;
+              --urlbar-border-radius: 2px !important;
+              --arrowpanel-border-radius: 4px !important;
+              --border-radius-small: 2px !important;
+              --border-radius-medium: 3px !important;
+              --border-radius-large: 4px !important;
+              --border-radius-xlarge: 4px !important;
+            }
+          '';
+
           extensions = {
             force = true;
             packages = with firefoxAddonsPkgs.firefox-addons; [
@@ -106,7 +125,8 @@
               zotero-connector
               bitwarden
               improved-tube
-              firefox-color
+              # firefox-color # stylix colors; replaced by pywalfox (noctalia, from the wallpaper)
+              pywalfox
             ];
             settings = {
               "uBlock0@raymondhill.net".settings = {

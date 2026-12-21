@@ -71,7 +71,7 @@
       border = {
         enable = true;
         width = 2;
-        active.color = "#${osConfig.lib.stylix.colors.base03}";
+        active.color = "#${osConfig.lib.stylix.colors.base0D}"; # accent
         inactive.color = "#${osConfig.lib.stylix.colors.base02}";
       };
 

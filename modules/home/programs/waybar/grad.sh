@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # CONFIGURE YOUR DEADLINE HERE (in Unix timestamp)
 # To get timestamp: date -d "2026-03-01 12:00:00 UTC" +%s
-DATE="2026-11-02 04:59:00 UTC"
+DATE="2026-12-16 4:59:59 UTC"
 PAPER_DEADLINE=$(date -d "${DATE}" +%s)
-CONF_NAME="UPenn"
+CONF_NAME="GaTech"
 
 NOW=$(date +%s)
 
@@ -12,7 +12,7 @@ DIFF=$((PAPER_DEADLINE - NOW))
 
 if [ $DIFF -lt 0 ]; then
     # Deadline has passed
-    echo "{\"text\":\"${CONF_NAME} Done\",\"tooltip\":\"Paper deadline passed\",\"class\":\"done\"}"
+    echo "{\"text\":\"${CONF_NAME} Done\",\"tooltip\":\"Deadline passed\",\"class\":\"done\"}"
     exit 0
 fi
 
@@ -39,7 +39,7 @@ fi
 FULLTEXT="${CONF_NAME}: ${TEXT}"
 
 # Build tooltip
-TOOLTIP="${CONF_NAME} Paper Deadline\\n\\n${WEEKS} weeks, ${REMAINING_DAYS} days, ${HOURS} hours, ${MINUTES} minutes"
+TOOLTIP="${CONF_NAME} Deadline\\n\\n${WEEKS} weeks, ${REMAINING_DAYS} days, ${HOURS} hours, ${MINUTES} minutes"
 
 # Determine CSS class based on urgency
 if [ $DAYS -le 3 ]; then

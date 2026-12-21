@@ -22,7 +22,7 @@
 
         email = lib.mkOption {
           type = lib.types.str;
-          default = "vigneshvembar.m@students.iiit.ac.in";
+          default = "vignesh.vembar@gmail.com";
         };
 
         extraGroups = lib.mkOption {

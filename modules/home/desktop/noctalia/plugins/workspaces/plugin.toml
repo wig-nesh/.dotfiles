@@ -1,0 +1,50 @@
+# niri workspace squares; hovering the widget reveals each workspace's app icons
+# inside its own square (the built-in taskbar can't expand in place on hover).
+id          = "wignesh/workspaces"
+name        = "Workspaces (hover apps)"
+version     = "1.0.0"
+plugin_api  = 44
+author      = "wignesh"
+icon        = "layout-grid"
+description = "niri workspaces that show their apps on hover."
+dependencies = ["niri"]
+
+[[widget]]
+id    = "pills"
+entry = "widget.luau"
+hover_highlight = false # the widget draws its own per-square hover
+
+  [[widget.setting]]
+  key       = "icon_size"
+  type      = "int"
+  label_key = "settings.icon_size"
+  default   = 16
+  min       = 8
+  max       = 48
+
+  [[widget.setting]]
+  key       = "pill_width"
+  type      = "int"
+  label_key = "settings.pill_width"
+  default   = 26
+  min       = 12
+  max       = 80
+
+  [[widget.setting]]
+  key       = "pill_height"
+  type      = "int"
+  label_key = "settings.pill_height"
+  default   = 24
+  min       = 12
+  max       = 60
+
+# tmux-style rename prompt for the focused workspace (bound to Mod+Comma in niri)
+[[panel]]
+id               = "rename"
+entry            = "rename.luau"
+width            = 320
+height           = "content"
+max_height       = 140
+placement        = "attached"
+position         = "top_center"
+keyboard_focus   = "exclusive"

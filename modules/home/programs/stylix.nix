@@ -15,11 +15,15 @@
         };
         targets = {
           firefox = {
-            colorTheme.enable = true;
+            colorTheme.enable = false; # pywalfox + noctalia instead
             profileNames = [ "default" ];
           };
           ghostty.enable = false;
+          # colored live by noctalia templates instead
           kitty.enable = false;
+          vscode.enable = false;
+          fzf.enable = false;
+          gtk.enable = false;
           waybar.enable = false;
           hyprlock.enable = false;
           neovim.enable = false;

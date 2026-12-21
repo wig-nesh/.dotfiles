@@ -4,7 +4,7 @@
       draw-border-with-background = false;
       geometry-corner-radius =
         let
-          r = 14.0;
+          r = 0.0; # square windows (was 14)
         in
         {
           top-left = r;

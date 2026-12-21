@@ -17,24 +17,16 @@
         # stable niri from nixpkgs (cached on cache.nixos.org); niri-flake is only
         # used for its home module. unstable was: inputs.niri-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable
         package = pkgs.niri;
+        # niri runs xwayland-satellite itself and exports DISPLAY to everything it spawns.
+        # (The old standalone systemd service never set DISPLAY, so X11 apps like VLC's
+        # Qt5 interface couldn't find a display and exited.)
+        settings.xwayland-satellite.path = pkgs.lib.getExe pkgs.xwayland-satellite;
       };
 
       home.packages = with pkgs; [
         brightnessctl
         wl-clipboard
       ];
-
-      systemd.user.services.xwayland-satellite = {
-        Unit = {
-          Description = "Xwayland Satellite";
-          After = [ "graphical-session.target" ];
-        };
-        Install.WantedBy = [ "graphical-session.target" ];
-        Service = {
-          ExecStart = "${pkgs.xwayland-satellite}/bin/xwayland-satellite";
-          Restart = "on-failure";
-        };
-      };
 
       services.playerctld.enable = true;
     };
