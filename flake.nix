@@ -34,16 +34,16 @@
     };
     # noctalia v5; not following nixpkgs so it comes prebuilt from noctalia.cachix.org
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     spotifast = {
       url = "github:crmne/spotifast";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-vscode-extensions = {
+      url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     yazi-plugins = {
@@ -53,10 +53,6 @@
     disko.url = "github:nix-community/disko";
     direnv-instant.url = "github:Mic92/direnv-instant";
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # antigravity-nix = {
     #   url = "github:jacopone/antigravity-nix";
     #   inputs.nixpkgs.follows = "nixpkgs";

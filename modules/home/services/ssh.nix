@@ -72,7 +72,14 @@
             IdentityFile = "${config.home.homeDirectory}/.ssh/id_mechlab";
             IdentitiesOnly = true;
           };
-          
+
+          "kepler" = {
+            User = "user1";
+            HostName = "10.4.25.66";
+            IdentityFile = "${config.home.homeDirectory}/.ssh/id_kepler";
+            IdentitiesOnly = true;
+          };
+
           "ada" = {
             HostName = "ada-gw1.iiit.ac.in";
             User = "ayushk02";

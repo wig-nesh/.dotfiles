@@ -14,6 +14,15 @@
           inputs.firefox-addons.overlays.default
         ];
       };
+      # not in rycee's firefox-addons; pinned from addons.mozilla.org/firefox/addon/alphaxiv
+      alphaxiv = firefoxAddonsPkgs.firefox-addons.buildFirefoxXpiAddon {
+        pname = "alphaxiv";
+        version = "3.1.0";
+        addonId = "contact@alphaxiv.org";
+        url = "https://addons.mozilla.org/firefox/downloads/file/5445542/alphaxiv-3.1.0.xpi";
+        sha256 = "d8c04f3e6423dbb5f8ff3547afd2e9a1f224290722d7d51094ac1fa55f03b81c";
+        meta.license = pkgs.lib.licenses.unfree;
+      };
     in
     {
       home.sessionVariables = {
@@ -127,6 +136,7 @@
               improved-tube
               # firefox-color # stylix colors; replaced by pywalfox (noctalia, from the wallpaper)
               pywalfox
+              alphaxiv
             ];
             settings = {
               "uBlock0@raymondhill.net".settings = {

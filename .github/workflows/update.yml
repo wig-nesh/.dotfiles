@@ -1,0 +1,50 @@
+name: Update flake inputs
+
+# Every Saturday: update all flake inputs, build both hosts, and commit flake.lock only if both
+# build, so `git pull` before `rebuild` gets an update that is known to build.
+on:
+  schedule:
+    - cron: "30 20 * * 6"
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # each host's system is over 20 GiB, more than the runner has free by default
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/local/.ghcup
+          sudo docker image prune --all --force
+          df -h /
+
+      # same caches as modules/nixos/config/nix.nix
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            extra-substituters = https://nix-community.cachix.org https://noctalia.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
+
+      - name: Update flake inputs
+        run: nix flake update
+
+      - name: Build both hosts
+        run: >
+          nix build --no-link --print-build-logs
+          .#nixosConfigurations.grimlock.config.system.build.toplevel
+          .#nixosConfigurations.wheeljack.config.system.build.toplevel
+
+      - name: Commit flake.lock
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add flake.lock
+          git diff --staged --quiet || git commit -m "update flake inputs"
+          git push

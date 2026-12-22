@@ -15,7 +15,7 @@
         self.homeModules.niri
 
         self.homeModules.firefox
-        self.homeModules.spotify # spicetify; replaced by spotifast
+        self.homeModules.spotify
         self.homeModules.yazi
 
         # self.homeModules.rclone

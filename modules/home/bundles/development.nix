@@ -21,6 +21,7 @@
 
         # gemini-cli
         codex
+        claude-code
         opencode
         antigravity-cli
 

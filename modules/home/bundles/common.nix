@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
   flake.homeModules.common-bundle =
     {
@@ -20,7 +20,6 @@
         vlc
         loupe
         pavucontrol
-        inputs.helium.packages.${system}.default
       ];
     };
 }
