@@ -12,8 +12,19 @@
       self.nixosModules.laptop-bundle
     ];
 
-    # niri uses each monitor's preferred mode until outputs are set here, as on grimlock
-    # (names from `niri msg outputs`)
+    # laptop panel (names from `niri msg outputs`)
+    home-manager.users.wignesh.programs.niri.settings.outputs."eDP-1" = {
+      mode = {
+        width = 2880;
+        height = 1800;
+        refresh = 120.001;
+      };
+      scale = 1.25;
+      position = {
+        x = 0;
+        y = 0;
+      };
+    };
 
     networking.hostName = "wheeljack";
     # the NixOS release wheeljack was first installed with; match its generated configuration.nix
