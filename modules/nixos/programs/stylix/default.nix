@@ -12,7 +12,7 @@
         autoEnable = true;
         # neutral black/gray base for static targets (stylix's wallpaper-derived scheme picked
         # dark red as a background shade). The wallpaper accent comes live from noctalia templates
-        # (noctalia, kitty, fzf, vscode, firefox, gtk).
+        # (noctalia, kitty, fzf, firefox, gtk).
         base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal.yaml";
         # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
         cursor = {

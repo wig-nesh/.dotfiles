@@ -91,7 +91,6 @@
               enable_community_templates = true;
               community_ids = [
                 "fzf"
-                "vscode"
                 "pywalfox" # firefox, via the pywalfox extension
               ];
             };
