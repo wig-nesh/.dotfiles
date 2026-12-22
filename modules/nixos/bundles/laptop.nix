@@ -1,15 +1,9 @@
 { inputs, self, ... }:
 {
-  flake.nixosConfigurations.wignesh = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
-      self.nixosModules.hostWignesh
-    ];
-  };
-
-  flake.nixosModules.hostWignesh = {
+  # everything grimlock and wheeljack share; hardware, GPU and monitors live in modules/hosts/<host>
+  flake.nixosModules.laptop-bundle = {
     imports = [
       inputs.home-manager.nixosModules.default
-      inputs.nixos-hardware.nixosModules.asus-zephyrus-gu603h
 
       self.nixosModules.common-bundle
       self.nixosModules.user
@@ -19,7 +13,6 @@
       self.nixosModules.cloudflare-warp
       self.nixosModules.bluetooth
       # self.nixosModules.btrfs
-      self.nixosModules.nvidia
       self.nixosModules.sleep
       self.nixosModules.zram
       self.nixosModules.ddc
@@ -60,20 +53,18 @@
     };
 
     home-manager = {
-      users.wignesh = self.homeModules.wignesh-wignesh;
+      users.wignesh.imports = [ self.homeModules.wignesh ];
       useUserPackages = true;
       useGlobalPkgs = true;
       backupFileExtension = "hm-bak";
     };
 
+    # USB keyboard and mouse (vendors 258a and 0603): let the configurator tools reach them
     services.udev.extraRules = ''
       KERNEL=="hidraw*", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="010c", MODE="0660", GROUP="users"
       KERNEL=="hidraw*", ATTRS{idVendor}=="0603", ATTRS{idProduct}=="1020", MODE="0660", GROUP="users"
       SUBSYSTEM=="usb", ATTR{idVendor}=="258a", ATTR{idProduct}=="010c", MODE="0660", GROUP="users"
       SUBSYSTEM=="usb", ATTR{idVendor}=="0603", ATTR{idProduct}=="1020", MODE="0660", GROUP="users"
     '';
-
-    networking.hostName = "wignesh";
-    system.stateVersion = "26.05";
   };
 }

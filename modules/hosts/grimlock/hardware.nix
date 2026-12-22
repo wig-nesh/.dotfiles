@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.hostWignesh =
+  flake.nixosModules.hostGrimlock =
   { config, lib, pkgs, modulesPath, ... }:
 
   {

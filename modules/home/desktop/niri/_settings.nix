@@ -1,31 +1,7 @@
 { osConfig, ... }:
 {
   programs.niri.settings = {
-
-    outputs = {
-      "eDP-1" = {
-        mode = {
-          width = 2560;
-          height = 1600;
-          refresh = 240.0;
-        };
-        position = {
-          x = 0;
-          y = 0;
-        };
-      };
-      "HDMI-A-1" = {
-        mode = {
-          width = 3840;
-          height = 2160;
-          refresh = 60.0;
-        };
-        position = {
-          x = 2048;
-          y = -100;
-        };
-      };
-    };
+    # outputs (monitors) are per machine: modules/hosts/<host>/default.nix
 
     spawn-at-startup = [
       {

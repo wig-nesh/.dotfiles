@@ -1,6 +1,7 @@
 { self, inputs, ... }:
 {
-  flake.homeModules.wignesh-wignesh =
+  # home config shared by every host; machine-specific parts live in modules/hosts/<host>
+  flake.homeModules.wignesh =
     { pkgs, ... }:
     {
       imports = [
