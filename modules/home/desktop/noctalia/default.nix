@@ -79,7 +79,7 @@
           theme = {
             source = lib.mkForce "wallpaper";
             mode = lib.mkForce "dark";
-            wallpaper_scheme = "m3-tonal-spot";
+            wallpaper_scheme = "soft";
             pure_black_dark = true;
             templates = {
               enable_builtin_templates = true;
