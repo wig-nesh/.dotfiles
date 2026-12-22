@@ -44,7 +44,8 @@
             terminal = 13;
           };
         };
-        image = ./haoliang-yang-0811.jpg;
+        # also noctalia's default wallpaper (stylix sets programs.noctalia.settings.wallpaper.default)
+        image = ../../../../wallpapers/dsotm.png;
         polarity = "dark";
       };
     };

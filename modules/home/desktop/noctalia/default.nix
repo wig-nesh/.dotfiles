@@ -23,6 +23,12 @@
         inputs.noctalia.homeModules.default
       ];
       home.file.".face".source = ./face.png;
+      # each wallpaper in the repo is linked on its own, so the folder stays writable
+      # for wallpapers that are not in the repo
+      home.file."Pictures/Wallpapers" = {
+        source = ../../../../wallpapers;
+        recursive = true;
+      };
 
       # v5 wraps Terminal=true apps in $TERMINAL (v4 appLauncher.terminalCommand)
       home.sessionVariables.TERMINAL = terminalChoice;
