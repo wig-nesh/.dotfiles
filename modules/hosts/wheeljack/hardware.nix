@@ -1,9 +1,6 @@
 {
-  # Hardware config of `bunny` from github.com/MostlyKIGuess/nix-flake-public (HP, Intel Core
-  # Ultra 7 255H, Arc 140T iGPU, no dGPU), hosts/bunny/{hardware-configuration,intel}.nix.
-  #
-  # REPLACE BEFORE INSTALLING: every UUID below (root, LUKS, /boot, swap) is bunny's disk, not
-  # this one. Copy them from `nixos-generate-config --show-hardware-config` on wheeljack.
+  # wheeljack's generated hardware-configuration.nix (disks), plus the Intel CPU/iGPU setup of
+  # `bunny` from github.com/MostlyKIGuess/nix-flake-public (same HP / Core Ultra 7 255H hardware).
   flake.nixosModules.hostWheeljack =
     {
       config,
@@ -27,16 +24,14 @@
       boot.extraModulePackages = [ ];
       boot.kernelPackages = pkgs.linuxPackages_latest; # Arrow Lake wants a recent kernel
 
-      # disk layout: LUKS-encrypted ext4 root, LUKS-encrypted swap (also used to hibernate)
+      # disk layout: unencrypted ext4 root, no swap partition (zram from the laptop bundle)
       fileSystems."/" = {
-        device = "/dev/mapper/luks-0a72ba80-9310-400e-a2da-623c407386bb";
+        device = "/dev/disk/by-uuid/88553568-7a16-4217-9936-a90245ddda9a";
         fsType = "ext4";
       };
-      boot.initrd.luks.devices."luks-0a72ba80-9310-400e-a2da-623c407386bb".device =
-        "/dev/disk/by-uuid/0a72ba80-9310-400e-a2da-623c407386bb";
 
       fileSystems."/boot" = {
-        device = "/dev/disk/by-uuid/3CC0-6496";
+        device = "/dev/disk/by-uuid/8F64-83B0";
         fsType = "vfat";
         options = [
           "fmask=0077"
@@ -44,10 +39,7 @@
         ];
       };
 
-      swapDevices = [ { device = "/dev/mapper/luks-7b86fea6-f837-47c3-a2f3-15ba444bbf69"; } ];
-      boot.initrd.luks.devices."luks-7b86fea6-f837-47c3-a2f3-15ba444bbf69".device =
-        "/dev/disk/by-uuid/7b86fea6-f837-47c3-a2f3-15ba444bbf69";
-      boot.resumeDevice = "/dev/mapper/luks-7b86fea6-f837-47c3-a2f3-15ba444bbf69";
+      swapDevices = [ ];
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       networking.useDHCP = lib.mkDefault true;
