@@ -1,15 +1,6 @@
 {
-  flake.nixosModules.tailscale =
-    { config
-    , ...
-    }:
-    {
-      sops.secrets = {
-        tailscale = { };
-      };
-      services.tailscale = {
-        enable = true;
-        authKeyFile = config.sops.secrets.tailscale.path;
-      };
-    };
+  flake.nixosModules.tailscale = {
+    # each machine logs in once with `sudo tailscale up` (no auth key, sops is not set up here)
+    services.tailscale.enable = true;
+  };
 }

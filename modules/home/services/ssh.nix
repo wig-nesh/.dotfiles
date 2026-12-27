@@ -38,6 +38,13 @@
             Port = 443;
           };
 
+          # over Tailscale (MagicDNS resolves the name)
+          "grimlock" = {
+            HostName = "grimlock";
+            IdentityFile = "${config.home.homeDirectory}/.ssh/id_grimlock";
+            IdentitiesOnly = true;
+          };
+
           "orion" = {
             User = "dualarm";
             HostName = "orion.rrcx.tk";
@@ -102,14 +109,7 @@
           };
 
           "fydy" = {
-            Hostname = "81.85.5.80";
-            User = "tanishq";
-            IdentityFile = "${config.home.homeDirectory}/.ssh/id_fydy";
-            IdentitiesOnly = true;
-          };
-
-          "fydy2" = {
-            Hostname = "81.85.0.212";
+            Hostname = "81.85.6.84";
             User = "tanishq";
             IdentityFile = "${config.home.homeDirectory}/.ssh/id_fydy";
             IdentitiesOnly = true;

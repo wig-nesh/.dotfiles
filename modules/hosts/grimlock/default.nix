@@ -40,6 +40,11 @@
       };
     };
 
+    # machines allowed to ssh in (over Tailscale, see laptop-bundle)
+    users.users.wignesh.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBYtNeR4SlHF4C6ESTrqPkkAXvRJAqUvtrC54o8O5jQ+ wheeljack"
+    ];
+
     networking.hostName = "grimlock";
     system.stateVersion = "26.05";
   };

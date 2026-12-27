@@ -23,7 +23,7 @@
       self.nixosModules.avahi
       self.nixosModules.docker
       self.nixosModules.vpn
-      # self.nixosModules.tailscale
+      self.nixosModules.tailscale
       self.nixosModules.printing
 
       self.nixosModules.automatic-timezone
@@ -58,6 +58,10 @@
       useGlobalPkgs = true;
       backupFileExtension = "hm-bak";
     };
+
+    # sshd (from the common bundle) is reachable only over Tailscale, not from the wifi network
+    services.openssh.openFirewall = false;
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 
     # USB keyboard and mouse (vendors 258a and 0603): let the configurator tools reach them
     services.udev.extraRules = ''
