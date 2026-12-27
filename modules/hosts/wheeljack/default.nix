@@ -19,12 +19,27 @@
         height = 1800;
         refresh = 120.001;
       };
-      scale = 1.25;
+      scale = 1.5;
       position = {
         x = 0;
         y = 0;
       };
     };
+
+    home-manager.users.wignesh.programs.niri.settings.outputs."HDMI-A-1" = {
+      mode = {
+        width = 3840;
+        height = 2160;
+        refresh = 60.0;
+      };
+      scale = 1.25;
+      position = {
+        x = 1920;
+        y = -364;
+      };
+    };
+
+    home-manager.users.wignesh.programs.niri.settings.input.mouse.accel-speed = 0.2;
 
     networking.hostName = "wheeljack";
     # the NixOS release wheeljack was first installed with; match its generated configuration.nix

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # CONFIGURE YOUR DEADLINE HERE (in Unix timestamp)
 # To get timestamp: date -d "2026-03-01 12:00:00 UTC" +%s
-DATE="2026-12-16 4:59:59 UTC"
+DATE="2027-01-15 4:59:59 UTC"
 PAPER_DEADLINE=$(date -d "${DATE}" +%s)
-CONF_NAME="GaTech"
+CONF_NAME="JHU"
 
 NOW=$(date +%s)
 
