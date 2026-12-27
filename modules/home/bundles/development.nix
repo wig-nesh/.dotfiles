@@ -10,6 +10,7 @@
         # self.homeModules.atuin
         self.homeModules.direnv
         self.homeModules.vscode
+        self.homeModules.agents
       ];
 
       home.packages = with pkgs; [

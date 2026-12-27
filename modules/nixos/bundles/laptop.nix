@@ -59,9 +59,10 @@
       backupFileExtension = "hm-bak";
     };
 
-    # sshd (from the common bundle) is reachable only over Tailscale, not from the wifi network
+    # every port (sshd from the common bundle, dev servers) is open to my own Tailscale devices,
+    # and closed to the wifi network
     services.openssh.openFirewall = false;
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+    networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
     # USB keyboard and mouse (vendors 258a and 0603): let the configurator tools reach them
     services.udev.extraRules = ''

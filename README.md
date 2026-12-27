@@ -33,13 +33,28 @@ Hosts are in `modules/hosts/`: `grimlock` (ASUS Zephyrus, RTX 4070) and `wheelja
    sudo systemctl restart warp-split-tunnel
    ```
 
-5. Make an SSH key for this machine and add it to GitHub and the servers:
+5. Log in to Tailscale with the same account as the other machines:
+
+   ```bash
+   sudo tailscale up
+   ```
+
+6. Copy the sops age key from a machine that has it, so the secrets in this repo (such as
+   `agents/about.md`) can be decrypted. The key is never in the repo:
+
+   ```bash
+   mkdir -p ~/.config/sops/age
+   scp grimlock:~/.config/sops/age/keys.txt ~/.config/sops/age/
+   systemctl --user restart sops-nix
+   ```
+
+7. Make an SSH key for this machine and add it to GitHub and the servers:
 
    ```bash
    ssh-keygen -t ed25519 -f ~/.ssh/id_github
    ```
 
-6. For external monitors, get the output names with `niri msg outputs` and set them in the
+8. For external monitors, get the output names with `niri msg outputs` and set them in the
    host's `default.nix`.
 
 ## Updates

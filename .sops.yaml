@@ -1,0 +1,8 @@
+# public half of the age key in ~/.config/sops/age/keys.txt (the same key file on every laptop)
+keys:
+  - &wignesh age1lfh4aa0h8vxzq2hkjldsx455g0nnpy9elfvrc5zrcgq2f4l52yxs6syg79
+creation_rules:
+  - path_regex: agents/about\.md$
+    key_groups:
+      - age:
+          - *wignesh
