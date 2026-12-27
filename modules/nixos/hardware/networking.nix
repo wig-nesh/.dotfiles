@@ -4,18 +4,10 @@
       networking = {
         networkmanager.enable = true;
       };
-      # Enable systemd-resolved for services like tailscale, etc.
-      services.resolved = {
-        enable = true;
-        settings.Resolve = {
-          DNSSEC = "true";
-          Domains = [ "~." ];
-          FallbackDNS = [
-            "1.1.1.1#one.one.one.one"
-            "1.0.0.1#one.one.one.one"
-          ];
-          DNSOverTLS = "opportunistic";
-        };
-      };
+      # No systemd-resolved: NetworkManager writes /etc/resolv.conf and lookups read it directly.
+      # WARP cannot parse NixOS's systemd version ("262.2" has no '-'), so it points resolv.conf at
+      # its DNS proxy instead of registering with resolved. With resolved running, lookups go
+      # through resolved, which ignores that file, and WARP fails its connectivity check.
+      services.resolved.enable = false;
     };
 }

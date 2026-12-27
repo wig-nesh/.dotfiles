@@ -17,7 +17,18 @@ Hosts are in `modules/hosts/`: `grimlock` (ASUS Zephyrus, RTX 4070) and `wheelja
    `/etc/nixos/hardware-configuration.nix` in `hardware.nix`. Then `git add` it, since the flake
    only sees files that git tracks.
 
-3. Switch to it (the first time flakes are not on yet):
+3. Copy the sops age key from a machine that has it, so the secrets in this repo (such as
+   `agents/about.md`) can be decrypted. The switch fails without it. The key is never in the repo,
+   and it is a short text file, so a USB stick works (sshd on the other laptops only listens on
+   Tailscale, which is not set up yet):
+
+   ```bash
+   mkdir -p ~/.config/sops/age
+   cp /run/media/$USER/<usb>/keys.txt ~/.config/sops/age/keys.txt
+   chmod 600 ~/.config/sops/age/keys.txt
+   ```
+
+4. Switch to it (the first time flakes are not on yet):
 
    ```bash
    sudo nixos-rebuild switch --flake ~/.dotfiles#<host> --option experimental-features "nix-command flakes"
@@ -25,7 +36,7 @@ Hosts are in `modules/hosts/`: `grimlock` (ASUS Zephyrus, RTX 4070) and `wheelja
 
    After that, `rebuild` does the same.
 
-4. Register Cloudflare WARP, which each machine does once. Until then `warp-split-tunnel.service`
+5. Register Cloudflare WARP, which each machine does once. Until then `warp-split-tunnel.service`
    fails and the switch reports an error:
 
    ```bash
@@ -33,19 +44,10 @@ Hosts are in `modules/hosts/`: `grimlock` (ASUS Zephyrus, RTX 4070) and `wheelja
    sudo systemctl restart warp-split-tunnel
    ```
 
-5. Log in to Tailscale with the same account as the other machines:
+6. Log in to Tailscale with the same account as the other machines:
 
    ```bash
    sudo tailscale up
-   ```
-
-6. Copy the sops age key from a machine that has it, so the secrets in this repo (such as
-   `agents/about.md`) can be decrypted. The key is never in the repo:
-
-   ```bash
-   mkdir -p ~/.config/sops/age
-   scp grimlock:~/.config/sops/age/keys.txt ~/.config/sops/age/
-   systemctl --user restart sops-nix
    ```
 
 7. Make an SSH key for this machine and add it to GitHub and the servers:

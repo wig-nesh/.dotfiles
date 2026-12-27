@@ -38,7 +38,7 @@
             Port = 443;
           };
 
-          # over Tailscale (MagicDNS resolves the name)
+          # over Tailscale (the name is in /etc/hosts, from modules/nixos/services/tailscale.nix)
           "grimlock" = {
             HostName = "grimlock";
             IdentityFile = "${config.home.homeDirectory}/.ssh/id_grimlock";
@@ -109,7 +109,7 @@
           };
 
           "fydy" = {
-            Hostname = "81.85.6.84";
+            Hostname = "81.85.3.3";
             User = "tanishq";
             IdentityFile = "${config.home.homeDirectory}/.ssh/id_fydy";
             IdentitiesOnly = true;
