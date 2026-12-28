@@ -13,6 +13,7 @@
         element-desktop
         vesktop
         slack
+        zulip
       ];
     };
 }
