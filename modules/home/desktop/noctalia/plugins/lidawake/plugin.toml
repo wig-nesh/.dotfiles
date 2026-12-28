@@ -1,0 +1,13 @@
+# Bar button that keeps the laptop running with the lid closed, by starting and stopping the
+# lid-awake user service (defined in ../../default.nix).
+id          = "wignesh/lidawake"
+name        = "Lid awake"
+version     = "1.0.0"
+plugin_api  = 3
+author      = "wignesh"
+icon        = "device-laptop"
+description = "Click to keep the laptop running with the lid closed."
+
+[[widget]]
+id    = "toggle"
+entry = "widget.luau"

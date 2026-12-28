@@ -4,6 +4,7 @@
     {
       config,
       lib,
+      osConfig,
       pkgs,
       ...
     }:
@@ -17,6 +18,8 @@
         else
           "xterm";
       scripts = "${home}/.dotfiles/modules/home/programs/waybar";
+      # a machine that already ignores the lid (grimlock) does not need the lid button
+      lidSleeps = osConfig.services.logind.settings.Login.HandleLidSwitch != "ignore";
     in
     {
       imports = [
@@ -44,6 +47,20 @@
         };
         gtk3.extraCss = ''@import url("noctalia.css");'';
         gtk4.extraCss = ''@import url("noctalia.css");'';
+      };
+
+      # while this runs, logind does nothing when the lid closes. The lid button on the bar starts
+      # and stops it, and it is off after every boot.
+      systemd.user.services.lid-awake = lib.mkIf lidSleeps {
+        Unit.Description = "Keep the laptop running with the lid closed";
+        Service.ExecStart = lib.concatStringsSep " " [
+          "${pkgs.systemd}/bin/systemd-inhibit"
+          "--what=handle-lid-switch"
+          "--who=lid-awake"
+          "--why=lid-button"
+          "--mode=block"
+          "${pkgs.coreutils}/bin/sleep infinity"
+        ];
       };
 
       programs.noctalia = {
@@ -201,6 +218,9 @@
             center = [ "workspaces" ];
             end = [
               "group:deadlines"
+            ]
+            ++ lib.optional lidSleeps "lid-awake"
+            ++ [
               "group:status"
               "control-center"
             ];
@@ -292,6 +312,9 @@
               glyph = "toilet-paper";
             };
 
+            # local plugin in ./plugins/lidawake
+            lid-awake.type = "wignesh/lidawake:toggle";
+
             network.show_label = false; # v4 displayMode = "onhover"
             battery.display_mode = "graphic";
             control-center.glyph = "settings";
@@ -300,6 +323,7 @@
           plugins = {
             enabled = [
               "wignesh/cmdtext"
+              "wignesh/lidawake"
               "wignesh/workspaces"
             ];
             auto_update = "official";

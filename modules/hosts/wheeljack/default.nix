@@ -41,6 +41,14 @@
 
     home-manager.users.wignesh.programs.niri.settings.input.mouse.accel-speed = 0.2;
 
+    # lock when the lid closes, also when the lid button on the bar keeps the machine running
+    home-manager.users.wignesh.programs.niri.settings.switch-events.lid-close.action.spawn = [
+      "noctalia"
+      "msg"
+      "session"
+      "lock"
+    ];
+
     networking.hostName = "wheeljack";
     # the NixOS release wheeljack was first installed with; match its generated configuration.nix
     system.stateVersion = "26.11";
